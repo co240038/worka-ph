@@ -1,0 +1,54 @@
+name: CI
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  php-and-database-smoke:
+    runs-on: ubuntu-latest
+
+    services:
+      mariadb:
+        image: mariadb:10.11
+        env:
+          MARIADB_ALLOW_EMPTY_ROOT_PASSWORD: "yes"
+        ports:
+          - 3306:3306
+        options: >-
+          --health-cmd="healthcheck.sh --connect --innodb_initialized"
+          --health-interval=10s
+          --health-timeout=5s
+          --health-retries=10
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Set up PHP
+        uses: shivammathur/setup-php@v2
+        with:
+          php-version: "8.2"
+          extensions: mysqli
+          coverage: none
+
+      - name: Lint PHP source
+        run: |
+          set -e
+          find . -type f -name "*.php" -print0 | sort -z | xargs -0 -n1 php -l
+
+      - name: Import database schema
+        env:
+          MYSQL_PWD: ""
+        run: |
+          mysql --protocol=tcp -h127.0.0.1 -uroot < worka_ph.sql
+
+      - name: Verify database objects
+        env:
+          MYSQL_PWD: ""
+        run: |
+          category_count=$(mysql --protocol=tcp -h127.0.0.1 -uroot -Nse "SELECT COUNT(*) FROM worka_ph.job_categories")
+          table_count=$(mysql --protocol=tcp -h127.0.0.1 -uroot -Nse "SELECT COUNT(*) FROM information_schema.tables WHERE table_schema='worka_ph'")
+          trigger_count=$(mysql --protocol=tcp -h127.0.0.1 -uroot -Nse "SELECT COUNT(*) FROM information_schema.triggers WHERE trigger_schema='worka_ph' AND trigger_name='trg_update_worker_rating'")
+          test "$category_count" -eq 10
+          test "$table_count" -eq 7
+          test "$trigger_count" -eq 1

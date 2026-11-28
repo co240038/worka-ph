@@ -18,9 +18,6 @@ CREATE TABLE IF NOT EXISTS employers (
     created_at    TIMESTAMP     NOT NULL DEFAULT CURRENT_TIMESTAMP
 ) ENGINE=InnoDB;
 
-ALTER TABLE employers ADD COLUMN IF NOT EXISTS barangay VARCHAR(100) NOT NULL DEFAULT '' AFTER location;
-ALTER TABLE employers ADD COLUMN IF NOT EXISTS phone VARCHAR(20) NOT NULL DEFAULT '' AFTER email;
-
 -- ------------------------------------------------------------
 -- JOB SEEKERS
 -- ------------------------------------------------------------
@@ -38,9 +35,6 @@ CREATE TABLE IF NOT EXISTS job_seekers (
     total_ratings INT UNSIGNED  NOT NULL DEFAULT 0,
     created_at    TIMESTAMP     NOT NULL DEFAULT CURRENT_TIMESTAMP
 ) ENGINE=InnoDB;
-
-ALTER TABLE job_seekers ADD COLUMN IF NOT EXISTS barangay VARCHAR(100) NOT NULL DEFAULT '' AFTER location;
-ALTER TABLE job_seekers ADD COLUMN IF NOT EXISTS phone VARCHAR(20) NOT NULL DEFAULT '' AFTER email;
 
 -- ------------------------------------------------------------
 -- JOB CATEGORIES
@@ -86,10 +80,6 @@ CREATE TABLE IF NOT EXISTS jobs (
     INDEX idx_status_barangay (status, barangay)
 ) ENGINE=InnoDB;
 
-ALTER TABLE jobs ADD COLUMN IF NOT EXISTS barangay   VARCHAR(100) NOT NULL DEFAULT '' AFTER location;
-ALTER TABLE jobs ADD COLUMN IF NOT EXISTS expires_at DATE NULL DEFAULT NULL AFTER status;
-ALTER TABLE jobs ADD COLUMN IF NOT EXISTS positions_needed INT UNSIGNED NOT NULL DEFAULT 1 AFTER expires_at;
-
 -- ------------------------------------------------------------
 -- JOB HISTORY  (snapshot before every edit — data integrity)
 -- ------------------------------------------------------------
@@ -111,8 +101,6 @@ CREATE TABLE IF NOT EXISTS job_history (
     FOREIGN KEY (job_id)      REFERENCES jobs(id)      ON DELETE CASCADE,
     FOREIGN KEY (employer_id) REFERENCES employers(id) ON DELETE CASCADE
 ) ENGINE=InnoDB;
-
-ALTER TABLE job_history ADD COLUMN IF NOT EXISTS positions_needed INT UNSIGNED NOT NULL DEFAULT 1 AFTER pay_amount;
 
 -- ------------------------------------------------------------
 -- APPLICATIONS

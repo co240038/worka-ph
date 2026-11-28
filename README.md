@@ -22,23 +22,77 @@ The project proposal describes WORKA PH as a response to barriers faced by worke
 
 ## Local setup
 
-1. Install PHP, enable the MySQLi extension, and start a MySQL-compatible database server.
-2. From the project root, import the schema and initial job categories:
+### Prerequisites
 
-   ```sh
-   mysql -u root -p < worka_ph.sql
-   ```
+- PHP 8.0 or later with the MySQLi extension enabled.
+- MySQL 8 or MariaDB 10.6 or later.
+- The MySQL command-line client.
+- Internet access in the browser for Tailwind CSS CDN styles.
 
-3. Update the database constants in `includes/db.php` to match your local database host, username, password, and database name. The checked-in `root`/blank-password values are local-development placeholders; do not use them for a deployed database.
-4. Start PHP's built-in development server from the project root:
+### 1. Initialize the database
 
-   ```sh
-   php -S 127.0.0.1:8000
-   ```
+Choose a local database user with permission to create the `worka_ph` database, or run the import with an administrator account. From the project root:
 
-5. Open <http://127.0.0.1:8000> in a browser.
+```sh
+mysql -u root -p < worka_ph.sql
+```
 
-The schema creates the `worka_ph` database and seeds job categories. It does not create sample accounts or job listings. Tailwind is loaded from a CDN, so the browser needs internet access to load those styles.
+The script creates `worka_ph` (when it does not already exist), creates the application tables and rating trigger, and seeds the default job categories. It does not create demo accounts or job listings.
+
+For a database reset in a disposable local environment, drop and recreate it before importing:
+
+```sh
+mysql -u root -p -e "DROP DATABASE IF EXISTS worka_ph;"
+mysql -u root -p < worka_ph.sql
+```
+
+Do not run the reset command against a database containing work you need to keep.
+
+### 2. Configure the connection
+
+The application reads `DB_HOST`, `DB_USER`, `DB_PASS`, `DB_NAME`, and optional `DB_PORT` environment variables. It falls back to `localhost`, `root`, an empty password, `worka_ph`, and port `3306` for a minimal local setup.
+
+PowerShell, using placeholders rather than checked-in credentials:
+
+```powershell
+$env:DB_HOST = "127.0.0.1"
+$env:DB_USER = "worka_local"
+$env:DB_PASS = "replace-with-a-local-password"
+$env:DB_NAME = "worka_ph"
+```
+
+macOS/Linux shells:
+
+```sh
+export DB_HOST=127.0.0.1
+export DB_USER=worka_local
+export DB_PASS='replace-with-a-local-password'
+export DB_NAME=worka_ph
+```
+
+Environment variables apply to the PHP process. Never commit real credentials or put secrets in a shell command that will be shared.
+
+### 3. Start the application
+
+From the project root:
+
+```sh
+php -S 127.0.0.1:8000
+```
+
+Open <http://127.0.0.1:8000>. On Windows, PowerShell can run the PHP command directly when PHP is on `PATH`.
+
+## Database and CI verification
+
+The schema import can be smoke-tested against MariaDB:
+
+```sh
+mysql -u root -p -e "DROP DATABASE IF EXISTS worka_ph;"
+mysql -u root -p < worka_ph.sql
+mysql -u root -p -e "USE worka_ph; SHOW TABLES;"
+```
+
+GitHub Actions runs PHP syntax checks and imports `worka_ph.sql` into a disposable MariaDB service. It does not require application credentials or expose database secrets.
 
 ## Scope and limitations
 
