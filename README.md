@@ -46,6 +46,8 @@ This is an academic project prototype, not a production-ready employment service
 
 ## Project credits
 
+### Historical March 2026 proposal credits
+
 The March 2026 proposal credits the following team members and roles:
 
 - Angela H. Aquino - Website Tester
@@ -55,7 +57,12 @@ The March 2026 proposal credits the following team members and roles:
 
 The proposal identifies the project as coursework for Server-Side Scripting, BSCS-II, at ALMA Tech.
 
-Separately, Angela H. Aquino served as the project leader and project manager, in addition to her proposal-listed role as Website Tester.
+### Actual team roles
+
+- Angela H. Aquino - Project Leader, Project Manager, Full-stack Developer, and Website Tester
+- Kennett David B. Lao - UI/UX Designer
+- Khayr T. Majid - UI/UX Designer
+- Shabib Ahmad H. Masillam - Full-stack Developer
 
 ## License
 
