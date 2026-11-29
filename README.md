@@ -55,6 +55,8 @@ The March 2026 proposal credits the following team members and roles:
 
 The proposal identifies the project as coursework for Server-Side Scripting, BSCS-II, at ALMA Tech.
 
+Separately, Angela H. Aquino served as the project leader and project manager, in addition to her proposal-listed role as Website Tester.
+
 ## License
 
 No license is currently specified. Public availability of this repository does not grant permission to reuse or redistribute the project; rights remain with the project contributors unless they add a license.
